@@ -1,0 +1,53 @@
+<main class="shell">
+  <section class="top">
+    <div>
+      <p class="eyebrow">AI video automation</p>
+      <h1>Pixora</h1>
+    </div>
+    <button type="button" (click)="refresh()">Refresh</button>
+  </section>
+
+  <section class="workspace">
+    <form class="panel" (ngSubmit)="createJob()">
+      <h2>Create video</h2>
+      <label>
+        Title
+        <input name="title" [(ngModel)]="form.title">
+      </label>
+      <label>
+        Theme
+        <input name="theme" [(ngModel)]="form.theme">
+      </label>
+      <label>
+        Prompt
+        <textarea name="prompt" rows="5" [(ngModel)]="form.prompt"></textarea>
+      </label>
+      <label>
+        Voiceover
+        <textarea name="voiceover" rows="4" [(ngModel)]="form.voiceover"></textarea>
+      </label>
+      <label>
+        Run type
+        <select name="trigger" [(ngModel)]="form.trigger">
+          <option value="ondemand">On demand</option>
+          <option value="daily">Daily automation</option>
+        </select>
+      </label>
+      <button class="primary" type="submit" [disabled]="loading">{{ loading ? 'Creating...' : 'Generate video' }}</button>
+    </form>
+
+    <section class="list">
+      <article class="job" *ngFor="let job of jobs">
+        <div class="job-header">
+          <div>
+            <h3>{{ job.title }}</h3>
+            <p>{{ job.theme }} - {{ job.trigger }}</p>
+          </div>
+          <span [class]="job.status">{{ job.status }}</span>
+        </div>
+        <video *ngIf="job.video_url" [src]="job.video_url" controls playsinline></video>
+        <p class="error" *ngIf="job.error">{{ job.error }}</p>
+      </article>
+    </section>
+  </section>
+</main>

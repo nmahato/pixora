@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pixora Backend (Django)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/manage.py",
+      "args": ["runserver", "127.0.0.1:8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "django": true,
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Pixora Frontend (Angular)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:4201",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "preLaunchTask": "Frontend: ng serve debug",
+      "sourceMaps": true
+    },
+    {
+      "name": "Pixora Frontend (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4201",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "preLaunchTask": "Frontend: ng serve debug",
+      "sourceMaps": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Pixora Full Stack",
+      "configurations": [
+        "Pixora Backend (Django)",
+        "Pixora Frontend (Angular)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

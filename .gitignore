@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+env/
+
+# Django/runtime data
+backend/db.sqlite3
+backend/media/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Node/Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated reels and temporary artifacts
+output/
+schema.yml
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
